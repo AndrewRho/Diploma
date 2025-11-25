@@ -1,0 +1,64 @@
+﻿<Window x:Class="Inpaint.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        Closing="MainWindowClosing"
+        mc:Ignorable="d"
+        Title="Маскування фрагменту зображення" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        
+        <Menu Grid.Row="0">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Налаштування" Click="ConfigureClicked"/>
+                <Separator/>
+                <MenuItem Header="Вийти з програми" Click="ExitClicked"/>
+            </MenuItem>
+            <MenuItem Header="Зображення">
+                <MenuItem Header="Завантажити" Click="LoadImageClicked"/>
+                <MenuItem Header="Створити зону маскування" Click="CreateMaskZoneClicked"/>
+                <MenuItem Header="Обробити" Click="ProcessImageClicked"/>
+                <MenuItem Header="Аналіз результату" Click="AnalysisClicked"/>
+                <MenuItem Header="Аналіз довільного зображення" Click="AnalysisCustomClicked" />
+            </MenuItem>
+        </Menu>
+        
+        <TabControl Grid.Row="1">
+            <TabItem Header="Оригінальне зображення">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="200"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition Height="50"/>
+                    </Grid.RowDefinitions>
+                    
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <Canvas Name="CanvasOriginal"/>
+                    </ScrollViewer>
+                    
+                    <ListBox Name = "ListBoxAreas" Grid.Row="0" Grid.Column="1"/>
+                    <Button Grid.Row="1" Grid.Column="1" Content="Видалити"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Маска">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <Image Name="ImageMask"/>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Результат обробки">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <Image Name="ImageResult"/>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+        
+    </Grid>
+</Window>

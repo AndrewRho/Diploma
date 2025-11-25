@@ -1,0 +1,49 @@
+﻿<Window x:Class="Inpaint.ConfigWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        Title="ConfigWindow" Height="250" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        
+        <Label Grid.Row="0" Grid.Column="0">Папка для оброблених зображень</Label>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="TextBoxProcessed"></TextBox>
+        
+        <Label Grid.Row="1" Grid.Column="0">Папка для маски</Label>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="TextBoxMask"></TextBox>
+        
+        <Label Grid.Row="2" Grid.Column="0">Папка для початкових зображень</Label>
+        <TextBox Grid.Row="2" Grid.Column="1" Name="TextBoxInitial"></TextBox>
+        
+        <Label Grid.Row="3" Grid.Column="0">Фільтр для файлів зображень</Label>
+        <TextBox Grid.Row="3" Grid.Column="1" Name="TextBoxFilter"></TextBox>
+        
+        <Label Grid.Row="4" Grid.Column="0">Шлях до python.exe</Label>
+        <TextBox Grid.Row="4" Grid.Column="1" Name="TextBoxPython"></TextBox>
+        
+        <Label Grid.Row="5" Grid.Column="0">Шлях до скрипту обробки</Label>
+        <TextBox Grid.Row="5" Grid.Column="1" Name="TextBoxInpaint"></TextBox>
+        
+        <Label Grid.Row="6" Grid.Column="0">Шлях до скрипту оцінки</Label>
+        <TextBox Grid.Row="6" Grid.Column="1" Name="TextBoxBrisque"></TextBox>
+        
+        <Button Grid.Row="7" Grid.Column="0" Click="OkClicked">Зберегти</Button>
+        <Button Grid.Row="7" Grid.Column="1" Click="CancelClicked">Скасувати</Button>
+    </Grid>
+</Window>

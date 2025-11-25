@@ -1,0 +1,29 @@
+﻿<Window x:Class="Inpaint.PromptWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        Title="Запити до штучного інтелекту" Height="250" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition/>
+            <RowDefinition Height="30"/>
+            <RowDefinition/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+        
+        <Label Grid.Row="0">Що повинно бути замість фрагменту?</Label>
+        <Label Grid.Row="2">Чого НЕ повинно бути замість фрагменту?</Label>
+        
+        <TextBox Grid.Row="1" Name="TextBoxPositive"/>
+        <TextBox Grid.Row="3" Name="TextBoxNegative"/>
+        
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Width="100" Padding="5" Margin="5" Click="OkClicked">OK</Button>
+            <Button Width="100" Padding="5" Margin="5" Click="CancelClicked">Відмовитись</Button>
+            
+        </StackPanel>
+    </Grid>
+</Window>
